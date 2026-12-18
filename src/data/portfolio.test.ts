@@ -1,57 +1,65 @@
 import { describe, expect, it } from "vitest";
-import { projects, stackGroups } from "./portfolio";
+import { experience, profile } from "./portfolio";
 
-describe("projects", () => {
-  it("tiene al menos un proyecto destacado y uno no destacado", () => {
-    expect(projects.some((p) => p.featured)).toBe(true);
-    expect(projects.some((p) => !p.featured)).toBe(true);
+const projects = experience
+  .map((entry) => entry.project)
+  .filter((project) => project !== undefined);
+
+describe("perfil profesional", () => {
+  it("abre la experiencia con el cargo actual en Zentia", () => {
+    const [current] = experience;
+    expect(profile.role).toBe(`${current.role} de ${current.company}`);
+    expect(current.period).toContain("presente");
   });
 
-  it("tiene títulos únicos (claves React estables)", () => {
-    const titles = projects.map((p) => p.title);
-    expect(new Set(titles).size).toBe(titles.length);
+  it("distingue las dos responsabilidades actuales de los cargos anteriores", () => {
+    const active = experience.filter((item) => item.current);
+    expect(active.map((item) => item.company)).toEqual(["Zentia", "CPS Ingeniería"]);
   });
 
-  it("cada proyecto tiene descripción y detalles no vacíos", () => {
+  it("mantiene un canal directo para escribir al autor", () => {
+    expect(profile.email).toMatch(/^[^\s@]+@archidemus\.me$/);
+  });
+
+  it("usa enlaces públicos seguros", () => {
+    for (const url of [profile.linkedin, profile.github, profile.zentia]) {
+      expect(new URL(url).protocol).toBe("https:");
+    }
     for (const project of projects) {
-      expect(project.description.trim().length).toBeGreaterThan(0);
-      expect(project.details.trim().length).toBeGreaterThan(0);
+      expect(new URL(project.url).protocol).toBe("https:");
     }
   });
 
-  it("los proyectos destacados tienen rol (se renderiza en la tarjeta)", () => {
-    for (const project of projects.filter((p) => p.featured)) {
-      expect(project.role?.trim().length).toBeGreaterThan(0);
-    }
+  it("incluye el cotizador en la responsabilidad vigente en CPS", () => {
+    const cps = experience.find((item) => item.company === "CPS Ingeniería");
+    expect(cps?.period).toBe("Actualidad");
+    expect(cps?.project?.context).toContain("cotizador");
+    expect(cps?.project?.url).toBe("https://www.cpsingenieria.cl/");
   });
 
-  it("las URLs de proyecto son https válidas", () => {
-    const urls = projects.map((p) => p.url).filter((url): url is string => !!url);
-    expect(urls.length).toBeGreaterThan(0);
-    for (const url of urls) {
-      expect(url.startsWith("https://")).toBe(true);
-      expect(new URL(url).hostname.length).toBeGreaterThan(0);
-    }
-  });
-});
-
-describe("stackGroups", () => {
-  it("tiene etiquetas únicas y no vacías", () => {
-    const labels = stackGroups.map((g) => g.label);
-    expect(new Set(labels).size).toBe(labels.length);
-    for (const label of labels) {
-      expect(label.trim().length).toBeGreaterThan(0);
-    }
+  it("integra DecideChile en Unholster y atribuye la cifra de visitas a la plataforma", () => {
+    const unholster = experience.find((item) => item.company === "Unholster");
+    expect(unholster?.contribution).toContain("DecideChile");
+    expect(unholster?.contribution).not.toContain("millones");
+    expect(unholster?.project?.context).toContain("2021");
+    expect(unholster?.project?.context).toContain("la plataforma registró");
+    expect(unholster?.project?.url).toBe("https://www.unholster.com/blog/decideperu");
   });
 
-  it("cada grupo tiene al menos un ítem", () => {
-    for (const group of stackGroups) {
-      expect(group.items.length).toBeGreaterThan(0);
-    }
+  it("reúne las contribuciones de cada empresa en una sola entrada", () => {
+    expect(new Set(experience.map((item) => item.company)).size).toBe(experience.length);
+    expect(experience.some((item) => item.company === "DecideChile")).toBe(false);
   });
 
-  it("ningún ítem se repite entre grupos", () => {
-    const items = stackGroups.flatMap((g) => g.items);
-    expect(new Set(items).size).toBe(items.length);
+  it("presenta cada cargo con su período y su aporte y enlaza las fuentes de los proyectos", () => {
+    for (const item of experience) {
+      for (const field of [item.company, item.period, item.role, item.contribution]) {
+        expect(field.trim()).not.toBe("");
+      }
+    }
+    for (const project of projects) {
+      expect(project.context.trim()).not.toBe("");
+      expect(project.source.trim()).not.toBe("");
+    }
   });
 });

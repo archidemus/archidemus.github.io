@@ -1,4 +1,6 @@
 ---
+import { profile } from "@/data/portfolio";
+
 interface Props {
   title: string;
   description?: string;
@@ -7,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = "Ignacio Norambuena — Ingeniero UTFSM y cofundador de Zentia. Ingeniería, producto e IA aplicada: software, datos, IoT y automatización. Construyendo desde 2014.",
+  description = "Ignacio Norambuena, CTO y cofundador de Zentia. Tecnología para minería subterránea, automatización industrial en CPS Ingeniería y resultados electorales en DecideChile.",
   image = "/og.png",
 } = Astro.props;
 
@@ -17,13 +19,14 @@ const imageURL = new URL(image, Astro.site);
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Ignacio Norambuena",
+  name: profile.name,
   url: "https://archidemus.me",
-  jobTitle: "CTO",
+  jobTitle: profile.role,
   worksFor: {
     "@type": "Organization",
     name: "Zentia",
-    description: "Sistema de monitoreo del ciclo minero basado en IoT",
+    url: profile.zentia,
+    description: "Monitoreo de personas y equipos en minería subterránea",
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -31,21 +34,14 @@ const jsonLd = {
     alternateName: "UTFSM",
   },
   knowsAbout: [
-    "Applied Artificial Intelligence",
-    "Product Management",
-    "Data Visualization",
-    "Internet of Things",
-    "Embedded Systems",
-    "Full-Stack Development",
-    "React",
-    "TypeScript",
-    "C++",
-    "Python",
-    "Mining Technology",
-    "Industrial Automation",
+    "Minería subterránea",
+    "Automatización industrial",
+    "Sistemas embebidos",
+    "Arquitectura de software",
+    "Visualización de datos",
   ],
-  sameAs: ["https://www.linkedin.com/in/inorambuenaa", "https://github.com/archidemus"],
-  email: "ignacio@archidemus.me",
+  sameAs: [profile.linkedin, profile.github],
+  email: profile.email,
 };
 ---
 
@@ -74,41 +70,12 @@ const jsonLd = {
     <meta property="og:image" content={imageURL} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Ignacio Norambuena — Ing. Civil Informático, CTO de Zentia"
-    />
+    <meta property="og:image:alt" content="Ignacio Norambuena — CTO y cofundador de Zentia" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
-    <meta
-      name="twitter:image:alt"
-      content="Ignacio Norambuena — Ing. Civil Informático, CTO de Zentia"
-    />
-
-    <!-- Preload pixel fonts -->
-    <link
-      rel="preload"
-      href="/fonts/GeistPixel-Square.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/GeistPixel-Grid.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-
-    <!-- Geist Sans -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/geist@1.3.3/dist/fonts/geist-sans/style.min.css"
-    />
+    <meta name="twitter:image:alt" content="Ignacio Norambuena — CTO y cofundador de Zentia" />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
@@ -116,11 +83,3 @@ const jsonLd = {
     <slot />
   </body>
 </html>
-<style is:global>
-  html {
-    scroll-behavior: smooth;
-  }
-  body {
-    min-height: 100%;
-  }
-</style>

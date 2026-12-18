@@ -1,11 +1,9 @@
-# archidemus.me
+# Ignacio Norambuena
 
-> Sitio personal de Ignacio Norambuena, Ingeniero Civil Informático (UTFSM) y Co-fundador & CTO de Zentia.
+> CTO y cofundador de Zentia. Ingeniero Civil Informático de la Universidad Técnica Federico Santa María, en Santiago de Chile.
 
-- [llms-full.txt](https://archidemus.me/llms-full.txt): Perfil expandido, denso y apto para citación — identidad, trayectoria, proyectos, stack.
-
-## Contacto
-
-- LinkedIn: https://www.linkedin.com/in/inorambuenaa
-- GitHub: https://github.com/archidemus
-- Email: ignacio@archidemus.me
+- [Perfil y experiencia](https://archidemus.me/llms-full.txt)
+- [Zentia](https://zentialab.cl/es/)
+- [LinkedIn](https://www.linkedin.com/in/inorambuenaa)
+- [GitHub](https://github.com/archidemus)
+- [Contacto](mailto:ignacio@archidemus.me)
